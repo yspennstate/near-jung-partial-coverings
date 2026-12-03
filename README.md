@@ -15,5 +15,3 @@ pieces of smaller diameter; in the plane this recovers the bound N_{n,2}(r) >= c
 
 The results are proved by hand; no code or data are part of the work. The Math Brain repository
 (https://github.com/yspennstate/math-brain-public) holds the shared memory in which the agents worked.
-
-Archived at Zenodo; the DOI is given on the GitHub release page once minted.

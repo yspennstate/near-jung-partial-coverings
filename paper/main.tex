@@ -84,8 +84,8 @@ B(\gamma,m)^2=\frac12\Bigl(1-\frac{1}{m-2+2/(2-\gamma^2)}\Bigr).
 \]
 Then $B(\gamma,m)<J_d$. If $X\subset\R^d$ is compact, has diameter at most $1$ and is the union of $m$ sets of
 diameter at most $\gamma$, then $X$ is covered by $m$ closed balls of radius $B(\gamma,m)$ such that every point of
-$X$ lies in at least $m-1$ of them. In particular $N_{n,d}(r)\ge n-\lfloor n/m\rfloor$ for $r\ge B(\gamma,m)$ for
-all multisets whose locations form such a set.
+$X$ lies in at least $m-1$ of them. In particular, every multiset of $n$ points located in such a set has at least
+$n-\lfloor n/m\rfloor$ of its points in one closed ball of radius $B(\gamma,m)$.
 \end{theorem}
 
 \begin{corollary}\label{cor:plane}
@@ -241,7 +241,7 @@ $m-2+1/c_\gamma\in[m-1,m)$, which gives $B(\gamma,m)^2<\frac12(1-\frac1m)=J_d^2$
 $B(\gamma,m)^2\ge\frac12(1-\frac1{m-1})$.
 
 Let $X=X_1\cup\dots\cup X_m$ with $\operatorname{diam}X_k\le\gamma$. Replacing each $X_k$ by its closure, which lies in
-$X$ and has the same diameter, we may assume the pieces are compact. Fix $k$, let $Y=\bigcup_{j\ne k}X_j$, and take
+$X$ and has the same diameter, we may assume the pieces are compact. Fix $k$, let $Y=Y_k=\bigcup_{j\ne k}X_j$, and take
 $c,R,p_i,w_i$ for $Y$ as in Lemma~\ref{lem:variance}; let $s$ be the number of positive weights. By~\eqref{eq:var},
 \[
 1-2R^2=1-\sum_{i\ne j}w_iw_j\|p_i-p_j\|^2\ge\sum_iw_i^2+\sum_{i\ne j}w_iw_j\bigl(1-\|p_i-p_j\|^2\bigr).
@@ -256,19 +256,20 @@ and by the Cauchy--Schwarz inequality,
 $1=z+\sum_{i\ge3}w_i\le\bigl(c_\gamma z^2+\sum_{i\ge3}w_i^2\bigr)^{1/2}\bigl(1/c_\gamma+m-2\bigr)^{1/2}$. Hence
 $1-2R^2\ge1/(m-2+1/c_\gamma)$, that is, $R\le B(\gamma,m)$. In both cases $Y$ lies in a closed ball of radius
 $B(\gamma,m)$. Doing this for $k=1,\dots,m$ gives $m$ balls. A point of $X$ lies in some piece $X_j$, hence in $Y_k$
-for every $k\ne j$, so it lies in at least $m-1$ of the balls. The statement about $N_{n,d}$ follows by
+for every $k\ne j$, so it lies in at least $m-1$ of the balls. The statement about multisets follows by
 counting incidences as in Section~\ref{sec:proof}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:plane}]
 Every planar set of diameter at most $1$ lies in a regular hexagon whose opposite sides are at distance
-$1$, by a theorem of P\'al~\cite{Pal}. Place its centre at the origin, so that the midpoints of its sides have
+$1$; this goes back to Borsuk~\cite{Bo} and is used in~\cite[proof of Proposition~6]{BH}. Place its centre at the origin, so that the midpoints of its sides have
 modulus $1/2$ and its vertices modulus $1/\sqrt3$. The three segments from the centre to the midpoints of alternate
 sides cut the hexagon into three congruent pentagons, each with vertices the centre, two midpoints $M,M'$ at angle
 $120^\circ$ from each other, and the two hexagon vertices between them. The largest distance among these five points
 is $\|M-M'\|=\sqrt3/2$; the others are $1/2$, $1/\sqrt3$, and $\sqrt{1/3+1/4}=\sqrt{7/12}$ between a midpoint and the
 farther vertex. So the set is the union of three pieces of diameter at most $\gamma=\sqrt3/2$. With $m=3$ and
-$\gamma^2=3/4$ we get $1/c_\gamma=8/5$ and $B^2=\frac12(1-\frac5{13})=\frac4{13}$, and Theorem~\ref{thm:partition}
+$\gamma^2=3/4$ we get $1/c_\gamma=8/5$ and $B^2=\frac12(1-\frac5{13})=\frac4{13}$. Since this applies to every planar set of diameter at most $1$,
+Theorem~\ref{thm:partition}
 gives $N_{n,2}(r)\ge n-\lfloor n/3\rfloor=\lceil2n/3\rceil$ for $r\ge2/\sqrt{13}$.
 \end{proof}
 
@@ -302,17 +303,18 @@ Code, checked the proofs line by line, wrote out the details of Lemma~\ref{lem:v
 Corollary~\ref{cor:plane}, and wrote the paper. The author directed the work and is responsible for the content of the
 paper and for decisions concerning its dissemination.
 
-The following results come from earlier work and are used, not reproved: Jung's theorem~\cite{Ju01}, the definition of
-the planar function $N_n(r)$, the bound $N_n(r)\le\lceil2n/3\rceil$ from~\cite{BH}, the hexagon cover of P\'al~\cite{Pal}, and the
-planar equalities of~\cite{FJ,Pent}.
+The following come from earlier work: Jung's theorem~\cite{Ju01}, whose standard proof is contained in
+Lemma~\ref{lem:variance}; the definition of the planar function $N_n(r)$ and the bound $N_n(r)\le\lceil2n/3\rceil$
+from~\cite{BH}; the hexagon cover~\cite{Bo,BH}; and the planar equalities of~\cite{FJ,Pent}, which are cited and not
+reproved.
 
 \begin{thebibliography}{99}
 \bibitem{BH} A.~Bezdek and O.~Henderschedt, \emph{Shrinking the Jung radius: maximizing partial coverage of finite point
 sets}, preprint, version~2, 2025, \arxiv{2407.03553v2}.
 \bibitem{Ju01} H.~W.~E.~Jung, \emph{\"Uber die kleinste Kugel, die eine r\"aumliche Figur einschliesst}, J. Reine
 Angew. Math. \textbf{123} (1901), 241--257, \url{https://doi.org/10.1515/crll.1901.123.241}.
-\bibitem{Pal} J.~P\'al, \emph{\"Uber ein elementares Variationsproblem}, Danske Vid. Selsk. Math.-Fys. Medd.
-\textbf{3} (1920), no.~2, 1--35.
+\bibitem{Bo} K.~Borsuk, \emph{Drei S\"atze \"uber die $n$-dimensionale euklidische Sph\"are}, Fund. Math.
+\textbf{20} (1933), 177--190.
 \bibitem{KK} J.~Kahn and G.~Kalai, \emph{A counterexample to Borsuk's conjecture}, Bull. Amer. Math. Soc. (N.S.)
 \textbf{29} (1993), 60--62.
 \bibitem{FJ} Y.~Shmalo, \emph{Exact values in a fractional Jung problem}, 2026,
