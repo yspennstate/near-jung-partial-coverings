@@ -1,0 +1,333 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Partial coverings near Jung's radius in every dimension]{Partial coverings near Jung's radius in every dimension}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={Partial coverings near Jung's radius in every dimension},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{52A20, 52C17, 52A40}
+\keywords{Jung's theorem, partial covering, sets of unit diameter, multiple covering, minimal enclosing ball}
+
+\begin{abstract}
+For $n$ points in $\R^d$ of diameter at most $1$, let $N_{n,d}(r)$ be the largest $k$ such that every such set has $k$
+points in some closed ball of radius $r$. By Jung's theorem $N_{n,d}(r)=n$ for $r\ge J_d=\sqrt{d/(2d+2)}$, and
+Bezdek and Henderschedt asked for the behaviour of $N_{n,d}(r)$ for smaller radii in higher dimensions. We prove that
+for every $d\ge2$ and every $n$,
+$N_{n,d}(r)=n-\lfloor n/(d+1)\rfloor$ whenever $J_d^2-(d+1)^{-4}/256\le r^2<J_d^2$. The lower bound comes from
+$d+1$ balls that cover the set $d$ times. We also give an explicit radius below $J_d$ that
+works for sets which split into $d+1$ pieces of smaller diameter; in the plane it gives a short proof that
+$N_{n,2}(r)\ge\lceil 2n/3\rceil$ for $r\ge2/\sqrt{13}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $d\ge1$ and $r>0$. For $n\ge1$ let $N_{n,d}(r)$ be the largest integer $k$ such that every multiset of $n$ points
+in $\R^d$ whose locations form a set of diameter at most $1$ has at least $k$ of its points in some closed ball of
+radius $r$. Jung's theorem~\cite{Ju01} says that every set of diameter at most $1$ in $\R^d$ lies in a closed ball of
+radius
+\[
+J_d=\sqrt{\frac{d}{2(d+1)}},
+\]
+so $N_{n,d}(r)=n$ for $r\ge J_d$. For $d=2$ Bezdek and Henderschedt~\cite{BH} studied $N_n(r)=N_{n,2}(r)$ below Jung's
+radius $1/\sqrt3$; among other results they proved $N_n(r)\le\lceil 2n/3\rceil$ for $r<1/\sqrt3$. The equality
+$N_n(r)=\lceil 2n/3\rceil$ holds on $[2/\sqrt{13},1/\sqrt3)$ by~\cite{FJ}, and exactly on
+$[1/(2\cos(\pi/10)),1/\sqrt3)$ by~\cite{Pent}. In~\cite[Section~5, Question~3]{BH} Bezdek and Henderschedt recall
+Jung's theorem in dimension $d$ and write that it is natural to study maximal partial coverages with smaller balls in
+higher dimensions. The first result answers this question for radii just below $J_d$, in every dimension.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, put $m=d+1$ and $e_d=1/(256m^4)$. If $\sqrt{J_d^2-e_d}\le r<J_d$, then
+\[
+N_{n,d}(r)=n-\lfloor n/m\rfloor\qquad\text{for every }n\ge1.
+\]
+More precisely, every compact set $X\subset\R^d$ of diameter at most $1$ is covered by $m$ closed balls of radius
+less than $\sqrt{J_d^2-e_d}$ in such a way that every point of $X$ lies in at least $m-1$ of them.
+\end{theorem}
+
+The lower bound for the count follows from the covering statement by counting incidences: if every point lies in at
+least $m-1$ of $m$ balls, one ball contains at least $\lceil (m-1)n/m\rceil=n-\lfloor n/m\rfloor$ of the $n$ points.
+The upper bound is a clustered regular simplex (Section~\ref{sec:proof}). In the plane the width $e_2=1/20736$ of the
+interval is far from optimal, since the equality holds from $1/(2\cos(\pi/10))\approx0.5257$ on~\cite{Pent}; whether
+the interval of Theorem~\ref{thm:main} has the right order in $d$ is open.
+
+The proof starts from the minimal enclosing ball. If its radius is close to $J_d$, the contact points form a nearly
+regular simplex with nearly equal weights (Lemma~\ref{lem:variance}). For an exactly regular simplex of edge one, the
+intersection of the unit balls about its vertices is covered $(m-1)$ times by $m$ balls of radius noticeably smaller
+than $J_d$ (Lemma~\ref{lem:simplex}), and a linear map close to an isometry carries this cover to the given set.
+
+The second result replaces the nearly regular simplex by a partition into pieces of smaller diameter.
+
+\begin{theorem}\label{thm:partition}
+Let $d\ge2$, $m=d+1$ and $0\le\gamma<1$, and put
+\[
+B(\gamma,m)^2=\frac12\Bigl(1-\frac{1}{m-2+2/(2-\gamma^2)}\Bigr).
+\]
+Then $B(\gamma,m)<J_d$. If $X\subset\R^d$ is compact, has diameter at most $1$ and is the union of $m$ sets of
+diameter at most $\gamma$, then $X$ is covered by $m$ closed balls of radius $B(\gamma,m)$ such that every point of
+$X$ lies in at least $m-1$ of them. In particular $N_{n,d}(r)\ge n-\lfloor n/m\rfloor$ for $r\ge B(\gamma,m)$ for
+all multisets whose locations form such a set.
+\end{theorem}
+
+\begin{corollary}\label{cor:plane}
+$N_{n,2}(r)\ge\lceil 2n/3\rceil$ for every $n$ and every $r\ge2/\sqrt{13}$.
+\end{corollary}
+
+Corollary~\ref{cor:plane} is the lower bound of~\cite{FJ} at $2/\sqrt{13}$, obtained here from the three-piece
+partition of the regular hexagon. In high dimensions Theorem~\ref{thm:partition} does not apply to all sets of
+diameter one: by the theorem of Kahn and Kalai~\cite{KK} there are such sets that cannot be cut into $d+1$ pieces of
+smaller diameter.
+
+\section{Two lemmas on simplices}
+
+Let $m\ge2$ and $J^2=(m-1)/(2m)$, so that $J=J_{m-1}$. Let $H=\{y\in\R^m:\sum_iy_i=0\}$ and
+$z_i=(e_i-\mathbf1/m)/\sqrt2$ for $i=1,\dots,m$, where $e_i$ are the unit vectors and $\mathbf 1=(1,\dots,1)$. Then
+$z_i\in H$, $\sum_iz_i=0$, $\|z_i\|^2=J^2$ and $\|z_i-z_j\|=1$ for $i\ne j$, so $z_1,\dots,z_m$ are the vertices of a
+regular simplex of edge $1$ centred at $0$. Put
+\[
+K=\bigcap_{i=1}^m\overline B(z_i,1)\subset H,\qquad u=\frac1{2m-1},\qquad a^2=J^2-\frac um+u^2J^2 .
+\]
+
+\begin{lemma}\label{lem:simplex}
+Every $y\in K$ lies in at least $m-1$ of the balls $\overline B(-uz_i,a)$, $i=1,\dots,m$. Moreover
+$J^2-a^2>3/(8m^2)$.
+\end{lemma}
+
+\begin{proof}
+Let $y\in K$ and put $\ell_i=1/m+2\,y\cdot z_i$ and $t=J^2-\|y\|^2$. Since $y\in H$ we have $y\cdot z_i=y_i/\sqrt2$, so
+$\ell_i=1/m+\sqrt2\,y_i$. Using $\sum_iy_i=0$ and $\|y\|^2=J^2-t$,
+\[
+\sum_i\ell_i=1,\qquad \sum_i\ell_i^2=\frac1m+2\|y\|^2=1-2t,\qquad
+\|y-z_i\|^2=\|y\|^2-(\ell_i-1/m)+J^2=1-t-\ell_i .
+\]
+As $\|y-z_i\|\le1$, every $\ell_i\ge-t$. Hence $t\ge0$: otherwise all $\ell_i$ would be positive with sum $1$, so
+$\sum_i\ell_i^2\le1<1-2t$.
+
+The numbers $\ell_i+t\ge0$ have sum $1+mt$ and sum of squares $1-2t+2t+mt^2=1+mt^2$. Since a sum of squares of
+nonnegative numbers is at most their maximum times their sum, $\max_i(\ell_i+t)\ge(1+mt^2)/(1+mt)$, that is,
+\[
+\ell_{i^*}\ge\frac{1-t}{1+mt}
+\]
+for some index $i^*$. For $i\ne i^*$, the bounds $\ell_k\ge-t$ for the other $m-2$ indices give
+\[
+\ell_i=1-\ell_{i^*}-\sum_{k\ne i,i^*}\ell_k\le1-\frac{1-t}{1+mt}+(m-2)t=\frac{(m+1)t}{1+mt}+(m-2)t\le(2m-1)t .
+\]
+For such $i$ we get, using $u\ell_i\le t$,
+\[
+\|y+uz_i\|^2=\|y\|^2+2u\,y\cdot z_i+u^2J^2=J^2-t+u\Bigl(\ell_i-\frac1m\Bigr)+u^2J^2\le J^2-\frac um+u^2J^2=a^2 .
+\]
+Thus $y$ lies in $\overline B(-uz_i,a)$ for every $i\ne i^*$. Finally $J^2-a^2=u(1/m-uJ^2)$, where $u>1/(2m)$ and
+$uJ^2=(m-1)/(2m(2m-1))<1/(4m)$; hence $J^2-a^2>\frac1{2m}\cdot\frac3{4m}=\frac3{8m^2}$.
+\end{proof}
+
+The second lemma is the identity that controls the minimal enclosing ball. For points $p_1,\dots,p_m$ and weights
+$w_i\ge0$ with $\sum_iw_i=1$, expanding the squares gives
+\begin{equation}\label{eq:var}
+\sum_{i,j}w_iw_j\|p_i-p_j\|^2=2\sum_iw_i\|p_i-c\|^2-2\Bigl\|\sum_iw_i(p_i-c)\Bigr\|^2\qquad(c\in\R^d).
+\end{equation}
+
+\begin{lemma}\label{lem:variance}
+Let $X\subset\R^d$ be compact with diameter at most $1$, let $\overline B(c,R)$ be the smallest closed ball containing
+$X$, and let $m=d+1$. There are points $p_1,\dots,p_m\in X$ with $\|p_i-c\|=R$ and weights $w_i\ge0$ with
+$\sum_iw_i=1$ and $\sum_iw_ip_i=c$, such that the points $p_i$ with $w_i>0$ are affinely independent, and
+\begin{equation}\label{eq:deficit}
+2(J_d^2-R^2)=\sum_{i=1}^m\Bigl(w_i-\frac1m\Bigr)^2+\sum_{i\ne j}w_iw_j\bigl(1-\|p_i-p_j\|^2\bigr),
+\end{equation}
+the last sum over ordered pairs. In particular $R\le J_d$.
+\end{lemma}
+
+\begin{proof}
+First, $c$ lies in the convex hull of the contact set $C=\{x\in X:\|x-c\|=R\}$. Otherwise, since $C$ is compact, there
+are a unit vector $v$ and $\delta>0$ with $v\cdot(x-c)>\delta$ for all $x\in C$. By compactness there is $\eta>0$ such
+that $v\cdot(x-c)>\delta/2$ for every $x\in X$ with $\|x-c\|\ge R-\eta$. For $0<s<\min(\delta/2,\eta)$, such points
+satisfy $\|x-c-sv\|^2\le R^2-s\delta+s^2<R^2$, and the other points satisfy $\|x-c-sv\|<R-\eta+s<R$, so a ball of radius
+less than $R$ contains $X$, a contradiction.
+
+By Carath\'eodory's theorem, $c$ is a convex combination with positive weights of at most $d+1=m$ affinely independent
+points of $C$; add points of $C$ with weight $0$ to have exactly $m$ points. Apply~\eqref{eq:var} with this $c$: the
+right side is $2R^2$. Since $\sum_{i\ne j}w_iw_j=1-\sum_iw_i^2$ and $\sum_i(w_i-1/m)^2=\sum_iw_i^2-1/m$, the identity
+$2R^2=\sum_{i\ne j}w_iw_j\|p_i-p_j\|^2$ is the same as~\eqref{eq:deficit}, because $2J_d^2=1-1/m$. Both terms on the
+right of~\eqref{eq:deficit} are nonnegative, so $R\le J_d$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Put $m=d+1$, $J=J_d$, $e=e_d$ and $b=4m^2e=1/(64m^2)$.
+
+\emph{The covering.} Let $X$ be compact with diameter at most $1$, and take $c,R,p_i,w_i$ as in
+Lemma~\ref{lem:variance}, translated so that $c=0$. If $R^2<J^2-e$, the ball $\overline B(0,R)$ taken $m$ times is the
+required cover. Otherwise the right side of~\eqref{eq:deficit} is at most $2e$. Then
+$|w_i-1/m|\le\sqrt{2e}=1/(\sqrt{128}\,m^2)<1/(2m)$ for every $i$, so all $m$ weights are positive, the $m$ points
+$p_i$ are affinely independent, and $w_iw_j>1/(4m^2)$. The second sum in~\eqref{eq:deficit} counts each unordered pair
+twice, so
+\begin{equation}\label{eq:b}
+\sum_{i<j}\bigl(1-\|p_i-p_j\|^2\bigr)\le\frac{2e}{2}\cdot4m^2=b .
+\end{equation}
+
+Let $q=\frac1m\sum_ip_i$ and let $T:H\to\R^d$ be the linear map with $Tz_i=p_i-q$; it is well defined because both
+families sum to $0$ and $z_1,\dots,z_{m-1}$ is a basis of $H$, and it is invertible because the $p_i$ are affinely
+independent. For $v\in H$, viewed as a vector of $\R^m$ with $\sum_iv_i=0$, we have $v=\sqrt2\sum_iv_iz_i$, so
+$Tv=\sqrt2\sum_iv_ip_i$ and
+\[
+\|Tv\|^2=2\sum_{i,j}v_iv_j\,p_i\cdot p_j=-\sum_{i,j}v_iv_j\|p_i-p_j\|^2 ,
+\]
+since the terms $\|p_i\|^2$ and $\|p_j\|^2$ drop out when $\sum_iv_i=0$. In the same way
+$-\sum_{i\ne j}v_iv_j=\|v\|^2$. Hence
+\[
+\|Tv\|^2-\|v\|^2=\sum_{i\ne j}v_iv_j\bigl(1-\|p_i-p_j\|^2\bigr).
+\]
+The symmetric matrix with entries $1-\|p_i-p_j\|^2\ge0$ off the diagonal and $0$ on it has row sums at most $b$
+by~\eqref{eq:b}, hence operator norm at most $b$. Therefore $(1-b)\|v\|^2\le\|Tv\|^2\le(1+b)\|v\|^2$.
+
+For $x\in X$ let $y=T^{-1}(x-q)\in H$. Then $y-z_i=T^{-1}(x-p_i)$, so $\|y-z_i\|\le D:=(1-b)^{-1/2}$ for every $i$.
+Put $\alpha=(1-J)/(D-J)\in(0,1]$. Since $\alpha y-z_i=\alpha(y-z_i)-(1-\alpha)z_i$,
+\[
+\|\alpha y-z_i\|\le\alpha D+(1-\alpha)J=1,
+\]
+so $\alpha y\in K$. By Lemma~\ref{lem:simplex}, $\alpha y$ lies in $\overline B(-uz_i,a)$ for at least $m-1$ indices
+$i$, and for each of them $x=q+Ty$ lies in the ball $\overline B\bigl(q-uTz_i/\alpha,\ \sqrt{1+b}\,a/\alpha\bigr)$.
+These $m$ balls cover every point of $X$ at least $m-1$ times.
+
+It remains to bound their radius. Here $b\le1/576$, $J<1/\sqrt2<3/4$, and $D\le1+b$ because
+$(1+b)^2(1-b)=1+b-b^2-b^3\ge1$. Thus $1/\alpha=1+(D-1)/(1-J)\le1+4b$, and
+\[
+\frac{\sqrt{1+b}}{\alpha}\le(1+b)(1+4b)\le1+6b,\qquad \Bigl(\frac{\sqrt{1+b}}{\alpha}\Bigr)^2\le1+12b+36b^2\le1+14b .
+\]
+Since $a^2<J^2<1/2$, Lemma~\ref{lem:simplex} gives
+\[
+\frac{(1+b)a^2}{\alpha^2}\le a^2+7b<J^2-\frac3{8m^2}+\frac7{64m^2}=J^2-\frac{17}{64m^2}<J^2-e .
+\]
+This proves the covering statement, and with it $N_{n,d}(r)\ge n-\lfloor n/m\rfloor$ for
+$\sqrt{J^2-e}\le r<J$: given a multiset of $n$ points located in a set $X$ of diameter at most $1$, apply the
+covering to the finite set $X$; the $m$ balls carry at least $(m-1)n$ incidences, so one of them, and the concentric
+ball of radius $r$, contains at least $\lceil(m-1)n/m\rceil=n-\lfloor n/m\rfloor$ of the points.
+
+\emph{The upper bound.} Let $r<J$ and choose $\delta<1$ with $\delta J>r$ and $\varepsilon>0$ with
+$\delta+2\varepsilon\le1$ and $\delta J-\varepsilon>r$. Let $q_1,\dots,q_m$ be the vertices of a regular simplex of
+edge $\delta$ in $\R^d$, with circumradius $\delta J$. Place $n$ distinct points, $\lfloor n/m\rfloor$ or
+$\lceil n/m\rceil$ of them in each ball $B(q_i,\varepsilon)$. The resulting set has diameter at most
+$\delta+2\varepsilon\le1$. Suppose a closed ball $\overline B(x_0,r)$ contains a point $x_i$ of every cluster. Then
+$\|q_i-x_0\|<r+\varepsilon$ for all $i$, while~\eqref{eq:var} with equal weights and $c=x_0$ gives
+\[
+\frac1m\sum_i\|q_i-x_0\|^2=\delta^2J^2+\Bigl\|x_0-\frac1m\sum_iq_i\Bigr\|^2\ge\delta^2J^2 ,
+\]
+so some $\|q_i-x_0\|\ge\delta J>r+\varepsilon$, a contradiction. Hence every ball of radius $r$ misses a whole cluster
+and contains at most $n-\lfloor n/m\rfloor$ points, so $N_{n,d}(r)\le n-\lfloor n/m\rfloor$. \qed
+
+\section{Partitions into pieces of smaller diameter}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}]
+Write $c_\gamma=1-\gamma^2/2$, so that $1/c_\gamma=2/(2-\gamma^2)\in[1,2)$. Then
+$m-2+1/c_\gamma\in[m-1,m)$, which gives $B(\gamma,m)^2<\frac12(1-\frac1m)=J_d^2$ and
+$B(\gamma,m)^2\ge\frac12(1-\frac1{m-1})$.
+
+Let $X=X_1\cup\dots\cup X_m$ with $\operatorname{diam}X_k\le\gamma$. Replacing each $X_k$ by its closure, which lies in
+$X$ and has the same diameter, we may assume the pieces are compact. Fix $k$, let $Y=\bigcup_{j\ne k}X_j$, and take
+$c,R,p_i,w_i$ for $Y$ as in Lemma~\ref{lem:variance}; let $s$ be the number of positive weights. By~\eqref{eq:var},
+\[
+1-2R^2=1-\sum_{i\ne j}w_iw_j\|p_i-p_j\|^2\ge\sum_iw_i^2+\sum_{i\ne j}w_iw_j\bigl(1-\|p_i-p_j\|^2\bigr).
+\]
+If $s\le m-1$, then $\sum_iw_i^2\ge1/s\ge1/(m-1)$, so $R^2\le\frac12(1-\frac1{m-1})\le B(\gamma,m)^2$. If $s=m$, two
+of the $m$ contact points lie in the same piece $X_j$, $j\ne k$; number them $p_1,p_2$, so $\|p_1-p_2\|\le\gamma$. With
+$z=w_1+w_2$ and $w_1w_2\le z^2/4$,
+\[
+w_1^2+w_2^2+2(1-\gamma^2)w_1w_2=z^2-2\gamma^2w_1w_2\ge c_\gamma z^2 ,
+\]
+and by the Cauchy--Schwarz inequality,
+$1=z+\sum_{i\ge3}w_i\le\bigl(c_\gamma z^2+\sum_{i\ge3}w_i^2\bigr)^{1/2}\bigl(1/c_\gamma+m-2\bigr)^{1/2}$. Hence
+$1-2R^2\ge1/(m-2+1/c_\gamma)$, that is, $R\le B(\gamma,m)$. In both cases $Y$ lies in a closed ball of radius
+$B(\gamma,m)$. Doing this for $k=1,\dots,m$ gives $m$ balls. A point of $X$ lies in some piece $X_j$, hence in $Y_k$
+for every $k\ne j$, so it lies in at least $m-1$ of the balls. The statement about $N_{n,d}$ follows by
+counting incidences as in Section~\ref{sec:proof}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:plane}]
+Every planar set of diameter at most $1$ lies in a regular hexagon whose opposite sides are at distance
+$1$, by a theorem of P\'al~\cite{Pal}. Place its centre at the origin, so that the midpoints of its sides have
+modulus $1/2$ and its vertices modulus $1/\sqrt3$. The three segments from the centre to the midpoints of alternate
+sides cut the hexagon into three congruent pentagons, each with vertices the centre, two midpoints $M,M'$ at angle
+$120^\circ$ from each other, and the two hexagon vertices between them. The largest distance among these five points
+is $\|M-M'\|=\sqrt3/2$; the others are $1/2$, $1/\sqrt3$, and $\sqrt{1/3+1/4}=\sqrt{7/12}$ between a midpoint and the
+farther vertex. So the set is the union of three pieces of diameter at most $\gamma=\sqrt3/2$. With $m=3$ and
+$\gamma^2=3/4$ we get $1/c_\gamma=8/5$ and $B^2=\frac12(1-\frac5{13})=\frac4{13}$, and Theorem~\ref{thm:partition}
+gives $N_{n,2}(r)\ge n-\lfloor n/3\rfloor=\lceil2n/3\rceil$ for $r\ge2/\sqrt{13}$.
+\end{proof}
+
+\section{Code and data availability}
+No data or code were generated or analysed in this work. The source of the paper is in the repository~\cite{Repo}.
+The Math Brain repository~\cite{MathBrainRepo} holds the shared memory in which the agents worked.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI), working through the questions of~\cite[Section~5]{BH}, proposed
+Theorems~\ref{thm:main} and~\ref{thm:partition} with proofs. Claude Opus~5.5 agents (Anthropic), working in Claude
+Code, checked the proofs line by line, wrote out the details of Lemma~\ref{lem:variance}, of the upper bound and of
+Corollary~\ref{cor:plane}, and wrote the paper. The author directed the work and is responsible for the content of the
+paper and for decisions concerning its dissemination.
+
+The following results come from earlier work and are used, not reproved: Jung's theorem~\cite{Ju01}, the definition of
+the planar function $N_n(r)$, the bound $N_n(r)\le\lceil2n/3\rceil$ from~\cite{BH}, the hexagon cover of P\'al~\cite{Pal}, and the
+planar equalities of~\cite{FJ,Pent}.
+
+\begin{thebibliography}{99}
+\bibitem{BH} A.~Bezdek and O.~Henderschedt, \emph{Shrinking the Jung radius: maximizing partial coverage of finite point
+sets}, preprint, version~2, 2025, \arxiv{2407.03553v2}.
+\bibitem{Ju01} H.~W.~E.~Jung, \emph{\"Uber die kleinste Kugel, die eine r\"aumliche Figur einschliesst}, J. Reine
+Angew. Math. \textbf{123} (1901), 241--257, \url{https://doi.org/10.1515/crll.1901.123.241}.
+\bibitem{Pal} J.~P\'al, \emph{\"Uber ein elementares Variationsproblem}, Danske Vid. Selsk. Math.-Fys. Medd.
+\textbf{3} (1920), no.~2, 1--35.
+\bibitem{KK} J.~Kahn and G.~Kalai, \emph{A counterexample to Borsuk's conjecture}, Bull. Amer. Math. Soc. (N.S.)
+\textbf{29} (1993), 60--62.
+\bibitem{FJ} Y.~Shmalo, \emph{Exact values in a fractional Jung problem}, 2026,
+\url{https://doi.org/10.5281/zenodo.24614848}.
+\bibitem{Pent} Y.~Shmalo, \emph{The pentagon radius in a fractional Jung problem}, 2026,
+\url{https://doi.org/10.5281/zenodo.24765852}.
+\bibitem{Repo} Y.~Shmalo, \emph{Partial coverings near Jung's radius in every dimension}, source repository, 2026,
+\url{https://github.com/yspennstate/near-jung-partial-coverings}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
