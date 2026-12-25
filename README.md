@@ -1,5 +1,7 @@
 # Partial coverings near Jung's radius in every dimension
 
+Zenodo: [doi:10.5281/zenodo.24766482](https://doi.org/10.5281/zenodo.24766482) (all versions).
+
 Yitzchak Shmalo, December 2026.
 
 For n points in R^d of diameter at most 1, let N_{n,d}(r) be the largest k such that every such set has k points in
