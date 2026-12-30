@@ -1,5 +1,7 @@
 # Partial coverings near Jung's radius in every dimension
 
+Paper: [main.pdf](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24766482](https://doi.org/10.5281/zenodo.24766482) (all versions).
 
 Yitzchak Shmalo, December 2026.
